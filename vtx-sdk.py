@@ -1,9 +1,9 @@
 """Vitual XRing Python SDK 14.0.0
-Óë vtx-sdk.js ¶ÔÆëµÄÇáÁ¿ Python ÒÆÖ²¡£
-ÓÃ·¨£º
+ä¸ vtx-sdk.js å¯¹é½çš„è½»é‡ Python ç§»æ¤ã€‚
+ç”¨æ³•ï¼š
     from vtx_sdk import VTX
     vtx = VTX("https://xsmmc.caldson.us.ci")
-    session = vtx.login("ÕË»§", "ÃÜÂë")
+    session = vtx.login("è´¦æˆ·", "å¯†ç ")
     print(session["account"]["money"])
 """
 from __future__ import annotations
@@ -47,9 +47,9 @@ class VTX:
                 payload = {}
             raise VTXError(payload.get("message") or f"HTTP {error.code}", error.code, payload.get("error", "")) from error
         except urllib.error.URLError as error:
-            raise VTXError(f"ÎŞ·¨Á¬½Ó VTX API£º{error.reason}") from error
+            raise VTXError(f"æ— æ³•è¿æ¥ VTX APIï¼š{error.reason}") from error
 
-    # »á»°
+    # ä¼šè¯
     def login(self, login: str, password: str) -> dict:
         data = self._request("/api/login", "POST", {"login": login, "password": password}, auth=False)
         self.token = data.get("token")
@@ -81,7 +81,7 @@ class VTX:
     def account_info(self, login: str) -> dict:
         return self._request(f"/api/accounts/{urllib.parse.quote(login)}")
 
-    # ÓÎÏ·Êı¾İ
+    # æ¸¸æˆæ•°æ®
     def set_data(self, game: str, values: dict) -> dict:
         return self._request(f"/api/me/data/{urllib.parse.quote(game)}", "PUT", values)
 
@@ -94,7 +94,7 @@ class VTX:
             path += "/" + urllib.parse.quote(key)
         return self._request(path, "DELETE")
 
-    # ½»Ò×
+    # äº¤æ˜“
     def trade(self, type: str, amount: str, party: str, description: str = "", name: str = "", password: str = "") -> dict:
         return self._request("/api/me/trades", "POST", {
             "type": type, "amount": amount, "party": party,
@@ -107,7 +107,7 @@ class VTX:
     def receive(self, amount: str, party: str, description: str = "", name: str = "") -> dict:
         return self.trade("receipt", amount, party, description, name)
 
-    # ÊÕ¿îÂë
+    # æ”¶æ¬¾ç 
     def create_receipt_code(self, amount: str = "") -> dict:
         body = {} if not amount else {"amount": amount}
         return self._request("/api/me/receipt-code", "POST", body)
@@ -126,7 +126,7 @@ class VTX:
             "password": password, "amount": amount, "description": description,
         })
 
-    # Éç½»
+    # ç¤¾äº¤
     def social_resolve(self, url: str) -> dict:
         return self._request("/api/social/resolve?url=" + urllib.parse.quote(url, safe=""))
 

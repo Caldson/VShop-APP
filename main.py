@@ -18,7 +18,8 @@ try:
 
     # 调用示例
     # vtx_sdk.函数名()
-except Exception:
+except Exception as e:
+    print(str(e))
     VTX = None
     VTXError = Exception
 
