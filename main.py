@@ -209,7 +209,7 @@ class VShopApp:
             if not password:
                 return
             try:
-                self.vtx.pay(price, "VShop", f"购买 {game['title']}", password=password)
+                self.vtx.pay(price, "VShop", f"购买 {game['title']}", "VShop", password)
             except Exception as error:
                 messagebox.showerror("购买失败", str(error))
                 return
